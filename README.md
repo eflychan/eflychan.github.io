@@ -2,6 +2,9 @@
 
 一本公案書＝一個小遊戲模組。第一個模組：《無門關》48 則。
 
+網站：https://eflychan.github.io/（首頁，只列本站軟體；D-080）
+- 無門關：https://eflychan.github.io/wumenguan/
+
 ## 原文來源與授權
 公案原文取自 CBETA 電子佛典《無門關》（大正新脩大藏經 T48n2005），
 原檔見 `data/source/T48n2005.xml`（保留 CBETA 原檔標頭）。
@@ -13,7 +16,7 @@ CBETA 授權：Available for non-commercial use when distributed with this heade
 
 ## 意見回饋與使用統計
 - 意見回饋：Google 表單 https://forms.gle/qURm77PjSyF1qQen7 （關於頁連結）
-- 使用統計：GoatCounter（站名 mikechou，https://mikechou.goatcounter.com）。只在 mikechou.github.io 載入；事件：zen/play/〈遊戲〉、zen/finish/〈遊戲〉、zen/baihua/read、zen/baihua/quiz、zen/baihua/full。測試：`python3 tests/t_stats.py web`
+- 使用統計：GoatCounter（站名 eflychan，https://eflychan.goatcounter.com）。只在 eflychan.github.io 載入（首頁只記開啟次數）；事件：zen/play/〈遊戲〉、zen/finish/〈遊戲〉、zen/baihua/read、zen/baihua/quiz、zen/baihua/full。測試：`python3 tests/t_stats.py web`
 
 ## 最高原則
 公案原文一律由程式從 CBETA 原文檔取出，不憑記憶撰寫。
@@ -42,3 +45,12 @@ python3 tests/t_play.py web/index.html # 瀏覽器測試
 核對 MD5 與 `data/case_art/case_art.json` 一致後，置中裁成 4:3、把偏高的飽和度統一降到 72、輸出 `web/case_art/case-NN-s.webp`（640×480）與 `case-NN-l.webp`（1200×900）。
 原圖每張約 3MB，不放入 repo；清單檔記每張原圖的 MD5 與替代文字。網頁只在原文頁（標題下方）與作答後「看圖」顯示，作答前一律不顯示。
 Service Worker 不預先快取公案圖，看過哪張才快取哪張。部署時 gh-pages 需另放入 `case_art/`。測試：`python3 tests/t_case_art.py web`
+
+## 部署（gh-pages 結構，D-080）
+```
+python3 -I tools/stage_pages.py <空資料夾>   # 組出要部署的檔案樹
+```
+- `/index.html` ← `site/index.html`（網站首頁；新增軟體時加一張卡片；不是 App）
+- `/wumenguan/` ← `web/` 的 index.html、sw.js、manifest.webmanifest、icons/、img/、case_art/（遊戲內一律相對路徑）
+- `/.nojekyll`
+- 測試：`python3 tests/t_site.py`

@@ -8,7 +8,7 @@
 <meta name="claude:search" content="《無門關》四十八則公案的問答小遊戲，有公案定位、禪師是誰、頌與本則配對三種原文玩法（三選一、題數可自訂），以及八類知識問答「公案內情」（四選一、每局抽一半題目、作答後有知識補充）。有音效，作答後可展開該則原文與看該則的 AI 示意圖，另有原文閱讀頁（每則附一張 AI 示意圖）。暖米白底與淡橘粉光暈、白色卡片、赭橘色主按鈕，三種遊戲各用珊瑚橘、霧藍、玫瑰粉，題目用明體。">
 <style>
 /*__FONTS__*/
-/* 配色與元件比照「聖經學習遊戲」v0.7.1：暖米白底與淡橘粉光暈、白卡片、赭橘主色按鈕（立體底影）、
+/* 配色與元件：暖米白底與淡橘粉光暈、白卡片、赭橘主色按鈕（立體底影）、
    三種遊戲各用一個柔和色（珊瑚橘 s1、霧藍 s2、玫瑰粉 s6），答對綠、答錯紅；標題與原文用明體 */
 :root{
   color-scheme:light;
@@ -309,7 +309,7 @@ details.src.artq .cart{margin:10px auto 4px}
       <h3 style="font-size:1rem;margin-bottom:0">使用統計</h3>
       <p class="small">本網站以 GoatCounter 做匿名使用統計：網頁開啟次數，以及四種遊戲（公案內情分類別）開始與完成、白話被打開的次數。不使用 cookie，不記錄個人身分、分數或作答內容；分數與設定只存在您自己的瀏覽器裡。離線遊玩時不會回報。</p>
       <h3 style="font-size:1rem;margin-bottom:0">來源與授權</h3>
-      <p class="small">程式以 MIT 授權公開於 GitHub（github.com/MikeChou/zen-koan-game）；公案原文、古畫與字型依下列各自的授權。</p>
+      <p class="small">程式以 MIT 授權公開於 GitHub（github.com/eflychan/eflychan.github.io）；公案原文、古畫與字型依下列各自的授權。</p>
       <p class="small">發行：<span id="a-dist"></span><br>原檔日期：<span id="a-date"></span><br>授權：<code id="a-avail"></code></p>
       <p class="small">CBETA 原檔僅供非商業使用，散布時須保留原檔標頭。本遊戲免費、非商業。原檔（含標頭）保存在本專案的程式庫中。</p>
       <p class="small">CBETA 線上閱讀：cbetaonline.dila.edu.tw</p>
@@ -376,11 +376,11 @@ const GAMES = {
 const RANGES = [[1,48,"全部 48 則"],[1,16,"第 1–16 則"],[17,32,"第 17–32 則"],[33,48,"第 33–48 則"]];
 const OPTS = 3;
 const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} } };
-/* 匿名使用統計（GoatCounter，站名 mikechou；Q38）：只在正式網址載入；不用 cookie、不記個人身分與分數；
+/* 匿名使用統計（GoatCounter，站名 eflychan；Q38；共用/上線管理規範 v1.1）：只在正式網址載入；不用 cookie、不記個人身分與分數；
    被擋或離線時 track() 什麼都不做，不影響遊戲。事件名稱一律加程式代號前綴 zen/ */
-const STATS_ON = location.hostname === "mikechou.github.io";
+const STATS_ON = location.hostname === "eflychan.github.io";
 function track(name){ try{ if(STATS_ON && window.goatcounter && goatcounter.count) goatcounter.count({ path: "zen/" + name, title: name, event: true }); }catch(e){} }
-if(STATS_ON){ try{ const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = "https://mikechou.goatcounter.com/count"; document.head.appendChild(s); }catch(e){} }
+if(STATS_ON){ try{ const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = "https://eflychan.goatcounter.com/count"; document.head.appendChild(s); }catch(e){} }
 let count = Math.max(1, Math.min(48, +store.get("zk-count", 10) || 10));
 let soundOn = store.get("zk-sound", "1") === "1";
 const byNo = Object.fromEntries(DATA.cases.map(c => [c.no, c]));
@@ -845,7 +845,7 @@ $("a-arttool").textContent = ARTS.tool;
 if(!/^#case-\d{1,2}(-baihua)?$/.test(location.hash)) show("home");
 route();
 
-/* ---------- PWA（D-033，比照聖經學習遊戲 D-042～D-045）：只在獨立網頁（GitHub Pages）啟用；claude.ai 試玩頁在框架中，不註冊 ---------- */
+/* ---------- PWA（D-033）：只在獨立網頁（GitHub Pages）啟用；claude.ai 試玩頁在框架中，不註冊 ---------- */
 (() => {
   let framed = true; try { framed = window.self !== window.top; } catch(e){}
   const secure = location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";

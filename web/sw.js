@@ -1,6 +1,6 @@
 /* 禪學公案遊戲（無門關）— Service Worker（由 tools/build_web.py 產生 web/sw.js；版本＝網頁、manifest、圖示、背景圖與公案圖的雜湊）
    公案圖（case_art/）不預先快取，看過哪張才快取哪張（D-074），放在另一個快取 zk-art-版本 */
-const VERSION = "0fd309602ce2";
+const VERSION = "db56a2cd4004";
 const SHELL = "zk-shell-" + VERSION;
 const ART = "zk-art-" + VERSION;
 const FILES = ["./", "./index.html", "./manifest.webmanifest",

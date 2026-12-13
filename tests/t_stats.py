@@ -2,7 +2,7 @@
 """瀏覽器測試：匿名使用統計（GoatCounter，Q38）、意見回饋連結（Q37）、首頁題數提示（Q42）。
 
 - 本機檔案（file://）與其他網址：不載入 GoatCounter、track() 不送出
-- 正式網址 mikechou.github.io（以 Playwright 攔截，改由本機 web/ 提供；gc.zgo.at/count.js 換成假的計數器）：
+- 正式網址 eflychan.github.io/wumenguan/（禪學 D-080；以 Playwright 攔截，改由本機 web/ 提供；gc.zgo.at/count.js 換成假的計數器）：
   載入正確的統計程式與站名；三種遊戲開始／完成、原文頁打開白話、看白話、整則白話各送出一次正確事件
 - 關於頁：意見回饋連結、使用統計說明、MIT 授權說明；repo 有 LICENSE 與字型授權全文
 
@@ -31,7 +31,7 @@ TYPES = {".html": "text/html", ".js": "text/javascript", ".webmanifest": "applic
 
 def serve(route):
     url = route.request.url.split("#")[0].split("?")[0]
-    rel = url.split("/zen-koan-game/", 1)[1] if "/zen-koan-game/" in url else ""
+    rel = url.split("/wumenguan/", 1)[1] if "/wumenguan/" in url else ""
     f = WEB / (rel or "index.html")
     if f.is_file():
         route.fulfill(status=200, body=f.read_bytes(), headers={"content-type": TYPES.get(f.suffix, "application/octet-stream")})
@@ -86,18 +86,18 @@ with sync_playwright() as p:
     # ---- 正式網址（攔截）：載入統計並送出事件 ----
     ctx = br.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
     outside = []
-    ctx.route("https://mikechou.github.io/**", serve)
+    ctx.route("https://eflychan.github.io/**", serve)
     ctx.route("https://gc.zgo.at/count.js", lambda r: r.fulfill(status=200, body=STUB, headers={"content-type": "text/javascript"}))
     ctx.route("**/*goatcounter.com/**", lambda r: (outside.append(r.request.url), r.abort()))
     page = ctx.new_page()
     errs = []
     page.on("pageerror", lambda e: errs.append(str(e)))
-    page.goto("https://mikechou.github.io/zen-koan-game/")
+    page.goto("https://eflychan.github.io/wumenguan/")
     page.wait_for_function("!!(window.goatcounter && window.goatcounter.count)", timeout=5000)
     ok(page.evaluate("STATS_ON") is True, "正式網址：STATS_ON 為 true")
     sc = page.locator("script[data-goatcounter]")
-    ok(sc.count() == 1 and sc.get_attribute("data-goatcounter") == "https://mikechou.goatcounter.com/count"
-       and sc.get_attribute("src") == "https://gc.zgo.at/count.js", "正式網址：載入 GoatCounter，站名 mikechou")
+    ok(sc.count() == 1 and sc.get_attribute("data-goatcounter") == "https://eflychan.goatcounter.com/count"
+       and sc.get_attribute("src") == "https://gc.zgo.at/count.js", "正式網址：載入 GoatCounter，站名 eflychan")
 
     for g in ("locate", "who", "verse"):
         page.click(f".game[data-g='{g}']"); page.evaluate("setCount(1)"); page.click("#start")
