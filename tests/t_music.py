@@ -20,6 +20,9 @@ with sync_playwright() as p:
     errs = []
     pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(URL); pg.wait_for_timeout(300)
+    def mus():   # 音樂開關收在頁首「設定」選單內（AG）
+        if not pg.is_visible("#mus"): pg.click("#set")
+        pg.click("#mus")
     check(pg.get_attribute("#mus", "aria-pressed") == "false", "音樂預設應為關")
     check(not pg.evaluate("music.running"), "預設不應播放")
     check(not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), "390px 頁首溢出")
@@ -33,7 +36,7 @@ with sync_playwright() as p:
       return bad.slice(0, 5); })()""")
     check(not bad, f"樂句有不在五聲內的音或錯誤長度：{bad}")
     # 開啟
-    pg.click("#mus"); pg.wait_for_timeout(200)
+    mus(); pg.wait_for_timeout(200)
     check(pg.get_attribute("#mus", "aria-pressed") == "true" and pg.get_attribute("#mus", "aria-label") == "古箏音樂：開", "開關狀態未變")
     check(pg.evaluate("localStorage.getItem('zk-music')") == "1", "未記住開啟")
     o0 = pg.evaluate("__osc"); pg.wait_for_timeout(6000); o1 = pg.evaluate("__osc")
@@ -41,7 +44,10 @@ with sync_playwright() as p:
     check(pg.evaluate("actx && actx.state") == "running", "AudioContext 未執行")
     # 進入答題，音樂繼續；頁首仍有開關
     pg.click(".game[data-g=verse]"); pg.click("#start"); pg.wait_for_timeout(300)
-    check(pg.is_visible("#snd") and pg.is_visible("#mus") and not pg.is_visible("#inst"), "答題頁開關顯示不對")
+    check(pg.is_visible("#set") and not pg.is_visible("#snd"), "答題頁頁首應有設定")
+    pg.click("#set")
+    check(pg.is_visible("#snd") and pg.is_visible("#mus") and not pg.is_visible("#inst"), "答題頁設定選單內容不對")
+    pg.keyboard.press("Escape")
     check(pg.evaluate("music.running"), "答題時音樂中斷")
     # 背景暫停
     pg.evaluate("Object.defineProperty(document, 'hidden', {configurable:true, get:() => true}); document.dispatchEvent(new Event('visibilitychange'))")
@@ -49,7 +55,7 @@ with sync_playwright() as p:
     pg.evaluate("Object.defineProperty(document, 'hidden', {configurable:true, get:() => false}); document.dispatchEvent(new Event('visibilitychange'))")
     check(pg.evaluate("music.running"), "回到前景未續播")
     # 關閉
-    pg.click("#mus"); pg.wait_for_timeout(1500)
+    mus(); pg.wait_for_timeout(1500)
     o2 = pg.evaluate("__osc"); pg.wait_for_timeout(3000); o3 = pg.evaluate("__osc")
     check(not pg.evaluate("music.running") and o3 == o2, f"關閉後仍在發聲（{o3 - o2}）")
     check(pg.evaluate("localStorage.getItem('zk-music')") == "0", "未記住關閉")

@@ -97,7 +97,9 @@ with sync_playwright() as p:
         qb = pg.evaluate("[...document.querySelectorAll('.qbar > *')].map(e=>Math.round(e.getBoundingClientRect().top))")
         ok(max(qb) - min(qb) < 12, f"{tag} 作答資訊列不換行 {qb}")
         ok(pg.locator(".opt").count() == 4 and pg.inner_text("#q-ask") == "本局 5 題", f"{tag} 四選一、顯示本局題數")
-        ok(not pg.is_visible("#bhq") and pg.is_visible("#snd") and pg.is_visible("#mus"), f"{tag} 作答時頁首白話開關隱藏、音效音樂照舊")
+        pg.click("#set")
+        ok(not pg.is_visible("#bhq") and pg.is_visible("#snd") and pg.is_visible("#mus"), f"{tag} 作答時頁首白話開關隱藏、設定選單內音效音樂照舊")
+        pg.keyboard.press("Escape")
         expect = 0
         for i in range(5):
             q = pg.evaluate("(({id, correct, options}) => ({id, k: options.findIndex(o => o.value === correct)}))(round.qs[round.i])")

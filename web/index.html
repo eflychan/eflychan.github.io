@@ -44,7 +44,7 @@ nav{display:flex;gap:10px;align-items:center}
 .link{border:0;background:none;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-size:.9rem;min-height:32px;white-space:nowrap}
 .link:hover{color:var(--ink)}
 .back{border:1px solid var(--accent);background:#fff;color:var(--accent-d);padding:6px 16px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:0 3px 0 var(--accent-soft);white-space:nowrap}
-/* 頁首開關（音效、音樂、安裝）：圖示＋短字；關閉時轉淡並出現斜線。窄螢幕只顯示圖示（D-032） */
+/* 頁首開關（白話、設定；設定選單內的音效、音樂、安裝）：圖示＋短字；關閉時轉淡並出現斜線。窄螢幕頁首只顯示圖示（D-032） */
 .tg{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);color:var(--ink);font-size:.84rem;white-space:nowrap}
 .tg svg{width:17px;height:17px;flex:none}
 .tg[aria-pressed=false]{color:var(--muted);background:transparent}
@@ -56,6 +56,16 @@ nav{display:flex;gap:10px;align-items:center}
 .insthelp{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;box-shadow:0 12px 32px rgba(80,40,10,.18);padding:14px 18px;z-index:60;font-size:.95rem}
 .insthelp p{margin:0 0 8px}
 .tg#inst.sub{display:none}
+/* 頁首「設定」選單（AG）：音效、音樂、安裝收進選單；頁首只留「白話、原文、設定、關於」 */
+header{position:relative}
+.tg#set[aria-expanded=true]{color:var(--accent-d);border-color:color-mix(in srgb,var(--accent) 40%,#fff);background:#fff}
+.setmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:184px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(80,40,10,.16);padding:6px;display:flex;flex-direction:column;gap:2px}
+.tg.mi{width:100%;height:42px;border:0;border-radius:10px;background:transparent;padding:0 12px;gap:10px;font-size:.95rem;justify-content:flex-start}
+.tg.mi:hover{background:color-mix(in srgb,var(--accent) 8%,#fff)}
+.tg.mi span{display:inline!important}
+.tg.mi[aria-pressed]::after{margin-left:auto;font-size:.84rem;color:var(--muted)}
+.tg.mi[aria-pressed=true]::after{content:"開";color:var(--accent-d);font-weight:700}
+.tg.mi[aria-pressed=false]::after{content:"關"}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px rgba(120,70,20,.08);padding:18px 20px;margin:14px 0}
 .intro{margin:0;font-family:var(--serif);font-size:1.15rem;background:linear-gradient(90deg,#C9744C,#C46F8A 60%,#8F79B8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .small{font-size:.86rem;color:var(--muted)}
@@ -211,7 +221,8 @@ details.src.artq .cart{margin:10px auto 4px}
 <div class="wrap">
   <header>
     <h1 id="home-link" title="回首頁">禪學公案<span>·</span>無門關</h1>
-    <nav><button class="tg" id="snd" aria-pressed="true" aria-label="音效：開" title="音效開關"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>音效</span></button><button class="tg" id="mus" aria-pressed="false" aria-label="古箏音樂：關" title="古箏背景音樂開關"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="17.5" cy="15" r="2.8" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>音樂</span></button><button class="tg" id="bhq" aria-pressed="true" aria-label="作答後看白話：開" title="作答後看白話開關（題目仍只用原文）"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3v13.5"/><path class="off" d="M3 3l18 18" stroke-linecap="round"/></svg><span>白話</span></button><button class="tg" id="inst" hidden title="安裝成 App"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span>安裝</span></button><button class="link" id="read-link">原文</button><button class="link" id="about-link">關於</button><button class="back" id="back" hidden>← 返回</button></nav>
+    <nav><button class="tg" id="bhq" aria-pressed="true" aria-label="作答後看白話：開" title="作答後看白話開關（題目仍只用原文）"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5.5c3-1.2 6-1.2 9 .8 3-2 6-2 9-.8V19c-3-1.2-6-1.2-9 .8-3-2-6-2-9-.8z"/><path d="M12 6.3v13.5"/><path class="off" d="M3 3l18 18" stroke-linecap="round"/></svg><span>白話</span></button><button class="link" id="read-link">原文</button><button class="tg" id="set" aria-expanded="false" aria-controls="setmenu" aria-haspopup="true" title="設定：音效、音樂、安裝"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>設定</span></button><button class="link" id="about-link">關於</button><button class="back" id="back" hidden>← 返回</button></nav>
+    <div class="setmenu" id="setmenu" role="menu" aria-label="設定" hidden><button class="tg mi" id="snd" aria-pressed="true" aria-label="音效：開" title="音效開關"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>音效</span></button><button class="tg mi" id="mus" aria-pressed="false" aria-label="古箏音樂：關" title="古箏背景音樂開關"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.8" fill="currentColor"/><circle cx="17.5" cy="15" r="2.8" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>音樂</span></button><button class="tg mi" id="inst" hidden title="安裝成 App"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span>安裝</span></button></div>
   </header>
 
   <div class="insthelp" id="insthelp" hidden role="dialog" aria-label="安裝說明">
@@ -323,7 +334,7 @@ details.src.artq .cart{margin:10px auto 4px}
       <h3 style="font-size:1rem;margin-bottom:0">白話解說</h3>
       <p class="small">《無門關》每一則分三部分：<b>本則</b>是公案本身；<b>無門曰</b>是編者無門（無門慧開）對這則公案的評語；<b>頌</b>是無門以四句短詩寫下的心得。原文頁與白話都依這三部分排列。</p>
       <p class="small"><b>白話</b>：在原文頁每則上方按「白話」，原文會逐句配上白話，人物與詞語的註釋放在該詞第一次出現的句子下方，最後是讀法提示（只提問，不給答案）。打開後會記住，翻到其他則也維持展開。</p>
-      <p class="small"><b>看白話</b>：作答後出現，只顯示這一題那幾句的白話與註釋。頁首右上方的「白話」按鈕可開關（與「音樂」同一排，預設開，會記住）；關掉時作答過程與錯題回顧都不出現「看白話」。</p>
+      <p class="small"><b>看白話</b>：作答後出現，只顯示這一題那幾句的白話與註釋。頁首右上方的「白話」按鈕可開關（在「原文」左邊，預設開，會記住；音效、音樂、安裝在旁邊的「設定」裡）；關掉時作答過程與錯題回顧都不出現「看白話」。</p>
       <p class="small"><b>整則白話</b>：在「看白話」最下方點「讀第 N 則〈標題〉的整則白話」，可看該則本則、無門曰、頌的完整白話與註釋；這個畫面下方不顯示翻頁按鈕，按右上方「← 返回」就回到原來的題目，回合不中斷。</p>
       <p class="small">原文頁每則可打開「白話」，逐段對照原文與白話，並附人物、詞語註釋與讀法提示；作答後也可「看白話」，只顯示該題那幾句的白話與註釋（頁首右上方「白話」設為關時不顯示）。白話只用於閱讀參考，不用於出題，題目一律只用原文。</p>
       <p class="small">白話與註釋由 AI（Claude）撰寫，經另一 AI 工具分批審查修訂，再由撰稿端全書終校（版本 <span id="a-bhver"></span>）；未經人類專家審定，非權威譯本。僅供參考，以原文為準。</p>
@@ -407,7 +418,7 @@ function show(v){ if(!$("zoom").hidden) closeZoom(); for(const id of ["home","ca
   $("page-credit").hidden = v === "home" || v === "result";
   const sub = v === "read" || v === "about" || v === "cats";
   $("read-link").hidden = $("about-link").hidden = sub || v === "quiz";
-  $("snd").hidden = $("mus").hidden = $("bhq").hidden = sub;
+  $("set").hidden = $("bhq").hidden = sub; closeSet();
   // 公案內情沒有「看白話」：作答與結果畫面隱藏頁首「白話」開關（規格 v1.9 §6B）
   if((v === "quiz" || v === "result") && round && round.game === "inside") $("bhq").hidden = true; $("inst").classList.toggle("sub", sub || v === "quiz"); $("back").hidden = !sub;
   $("home-link").classList.toggle("locked", v === "quiz");
@@ -823,6 +834,11 @@ $("bhq").onclick = () => { bhQuiz = !bhQuiz; store.set("zk-bh-quiz", bhQuiz ? "1
 renderBhq();
 $("read-link").onclick = () => { const cur = curView(); if(cur && cur !== "read") backTo = cur; readIndex(); };
 $("back").onclick = () => show(backTo === "read" || backTo === "about" ? "home" : backTo);
+// 頁首「設定」選單（AG）：點「設定」開關；點選單外、按 Esc、換畫面時關閉；選單內切換音效、音樂不關閉
+function closeSet(){ $("setmenu").hidden = true; $("set").setAttribute("aria-expanded", "false"); }
+$("set").onclick = e => { e.stopPropagation(); const open = $("setmenu").hidden; $("setmenu").hidden = !open; $("set").setAttribute("aria-expanded", String(open)); };
+document.addEventListener("click", e => { if(!$("setmenu").hidden && !e.target.closest("#setmenu, #set")) closeSet(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("setmenu").hidden){ closeSet(); $("set").focus(); } });
 $("snd").onclick = () => { soundOn = !soundOn; store.set("zk-sound", soundOn ? "1" : "0"); renderSnd(); if(soundOn) sfx("ok"); };
 $("mus").onclick = () => music.toggle();
 $("read-list").onclick = e => { const b = e.target.closest("button"); if(b) openCase(+b.dataset.n); };
@@ -869,13 +885,13 @@ route();
   const ua = navigator.userAgent;
   const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
-  $("insthow").innerHTML = inApp ? "<p>你現在是在 LINE、Facebook 等 App 裡開啟網頁，這裡無法安裝。請點右上角選單，選「用預設瀏覽器開啟」（或「在 Chrome／Safari 中開啟」），再按一次「安裝」。</p>"
+  $("insthow").innerHTML = inApp ? "<p>你現在是在 LINE、Facebook 等 App 裡開啟網頁，這裡無法安裝。請點右上角選單，選「用預設瀏覽器開啟」（或「在 Chrome／Safari 中開啟」），再按一次「設定」裡的「安裝」。</p>"
     : ios ? "<p>用 <b>Safari</b> 開啟，點下方（iPad 在上方）的「分享」按鈕，再選「<b>加入主畫面</b>」。</p>"
     : /SamsungBrowser/i.test(ua) ? "<p>點下方選單（≡），選「<b>新增頁面至</b>」→「<b>主畫面</b>」。</p>"
     : /Android/i.test(ua) ? "<p>點 Chrome 右上角選單（⋮），選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。</p>"
     : "<p>電腦版 Chrome／Edge：點網址列右側的「安裝」圖示，或在選單中選「安裝無門關」。</p>";
   btn.hidden = false;
-  btn.onclick = async () => {
+  btn.onclick = async () => { closeSet();
     if (deferred){ deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; btn.hidden = true; }
     else help.hidden = false;
   };

@@ -34,8 +34,10 @@ with sync_playwright() as p:
     cached = pg.evaluate("(async()=>{const k=(await caches.keys()).find(k=>k.startsWith('zk-shell-'));const c=await caches.open(k);return (await c.keys()).map(x=>new URL(x.url).pathname)})()")
     for f in ["/index.html", "/manifest.webmanifest", "/icons/icon-512.png", "/img/bg-ding.webp", "/img/bg-qidu.webp"]:
         check(f in cached, f"未快取 {f}")
-    check(pg.is_visible("#inst"), "安裝按鈕未顯示")
-    pg.click("#inst"); check(pg.is_visible("#insthelp") and "主畫面" in pg.inner_text("#insthelp"), "安裝說明未顯示")
+    check(not pg.is_visible("#inst") and pg.is_visible("#set"), "安裝按鈕應收在設定選單內（AG）")
+    pg.click("#set"); check(pg.is_visible("#inst"), "安裝按鈕未顯示")
+    pg.click("#inst"); check(not pg.is_visible("#setmenu"), "按安裝後選單應關閉")
+    check(pg.is_visible("#insthelp") and "主畫面" in pg.inner_text("#insthelp"), "安裝說明未顯示")
     pg.click("#insthelpx"); check(not pg.is_visible("#insthelp"), "安裝說明關不掉")
     # 離線
     ctx.set_offline(True); pg.reload(); pg.wait_for_timeout(1000)
@@ -50,12 +52,12 @@ with sync_playwright() as p:
     pg2 = ctx.new_page(); pg2.set_content(f'<iframe src="{URL}" width="400" height="600"></iframe>'); pg2.wait_for_timeout(1500)
     fr = pg2.frames[1]
     check(not fr.evaluate("!!document.querySelector('link[rel=manifest]')"), "框架內不應加入 manifest")
-    check(not fr.is_visible("#inst"), "框架內不應顯示安裝按鈕")
+    fr.click("#set"); check(fr.is_visible("#snd") and not fr.is_visible("#inst"), "框架內不應顯示安裝按鈕")
     # 已安裝（standalone）不顯示安裝按鈕
     pg3 = b.new_page(viewport={"width": 390, "height": 844})
     pg3.add_init_script("const mm = window.matchMedia; window.matchMedia = q => q.includes('standalone') ? {matches:true, addEventListener(){}, addListener(){}} : mm.call(window, q);")
     pg3.goto(URL); pg3.wait_for_timeout(500)
-    check(not pg3.is_visible("#inst"), "已安裝仍顯示安裝按鈕")
+    pg3.click("#set"); check(pg3.is_visible("#snd") and not pg3.is_visible("#inst"), "已安裝仍顯示安裝按鈕")
     b.close()
 srv.shutdown()
 print(f"t_pwa: {n - len(fails)}/{n} 通過")
